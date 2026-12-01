@@ -81,10 +81,20 @@ function watcher() {
     watch('src/app/imgs/**/*', series(images, reload));
 }
 
+function bootstrapCSS() {
+    return src('node_modules/bootstrap/dist/css/bootstrap.min.css')
+        .pipe(dest('dist/css'));
+}
+
+function bootstrapJS() {
+    return src('node_modules/bootstrap/dist/js/*.min.js')
+        .pipe(dest('dist/js'));
+}
+
 // Build all tasks
 const build = series(
     createDist,
-    parallel(html, styles, scripts, images)
+    parallel(html, styles, scripts, images, bootstrapCSS, bootstrapJS)
 );
 
 // Export tasks
@@ -93,6 +103,8 @@ exports.html = html;
 exports.styles = styles;
 exports.scripts = scripts;
 exports.images = images;
+exports.bootstrapCSS = bootstrapCSS;
+exports.bootstrapJS = bootstrapJS;
 exports.build = build;
 
 exports.default = series(
