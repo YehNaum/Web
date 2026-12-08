@@ -1,0 +1,61 @@
+// SECTIONS
+@use 'variables' as v;
+@use 'mixins' as m;
+
+.resume-section {
+  margin-bottom: v.$section-gap;
+
+  h2 {
+    margin-bottom: 20px;
+    @include m.uppercase-label(v.$base-font-size + 7px, 800, 2px); // 23px
+  }
+
+  p {
+    margin-bottom: 8px;
+    line-height: 1.5;
+    color: v.$muted-text;
+  }
+
+  h3 {
+    font-size: v.$base-font-size - 1px; // 15px
+    font-weight: 600;
+  }
+}
+
+.experience-item {
+  margin-bottom: 25px;
+}
+
+.education-item {
+  margin-bottom: 30px;
+
+  .date {
+    @extend %muted-caption;
+    margin-bottom: 0;
+  }
+
+  h3 {
+    margin-bottom: 0;
+  }
+}
+
+.resume-list {
+  list-style-type: square;
+  padding-left: 25px;
+
+  li {
+    padding: 8px 0;
+    font-weight: 600;
+  }
+}
+
+.reference-item {
+  border-right: 1px solid v.$gray;
+  padding-right: 15px;
+
+  &:last-child {
+    border-right: none;
+    padding-left: 25px;
+  }
+}
+

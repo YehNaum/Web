@@ -1,75 +1,43 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="uk">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Hello world!</title>
+    <title>My Resume</title>
 
     <link rel="stylesheet" href="css/bootstrap.min.css">
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
 
-    <main class="container my-4">
+    <div class="resume">
 
-        <div class="row">
+        @@include('components/header.html')
 
-            <div class="col-md-4 mb-3">
+        <div class="row g-0 resume-body">
 
-                <h2>List</h2>
+            <!-- Ліва частина -->
+            <div class="col-md-7">
 
-                <ul class="list-group">
-                    <li class="list-group-item">Apple</li>
-                    <li class="list-group-item">Plum</li>
-                    <li class="list-group-item">Apricot</li>
-                    <li class="list-group-item">Starfruit</li>
-                </ul>
+                @@include('components/contacts.html')
+                @@include('components/main-content.html')
 
             </div>
 
-            <div class="col-md-8 mb-3">
+            <!-- Права сіра частина -->
+            <div class="col-md-5">
 
-                <h2>Card</h2>
-
-                <div class="card">
-                    <div class="card-body">
-                        <h5 class="card-title">Example</h5>
-
-                        <p class="card-text">
-                            Some plain text that may tell you about bootstrap cards but it won't
-                        </p>
-
-                        <a href="#" class="btn btn-primary">
-                            link button
-                        </a>
-                    </div>
-                </div>
+                @@include('components/sidebar.html')
 
             </div>
 
         </div>
 
-        <div class="row mt-4">
-            <div class="col-12 text-center">
-
-                <h2>Button</h2>
-
-                <button class="btn btn-success btn-lg">
-                    Press
-                </button>
-
-            </div>
-        </div>
-
-    </main>
-
-    <footer class="container-fluid bg-dark text-white text-center p-3 mt-4">
-        <p class="mb-0">LPNU project 2026-2027</p>
-    </footer>
+    </div>
 
     <script src="js/bootstrap.bundle.min.js"></script>
-    <script src="js/script.js"></script>
+    <script src="js/script.min.js"></script>
 
 </body>
 </html>

@@ -8,56 +8,80 @@ const concat = require('gulp-concat');
 const uglify = require('gulp-uglify');
 const browserSync = require('browser-sync').create();
 
-const { pipeline } = require('node:stream/promises');
+const paths = {
+    html: 'src/app/*.html',
+    components: 'src/app/components/**/*.html',
+    scss: 'src/app/scss/**/*.scss',
+    scssEntry: 'src/app/scss/style.scss',
+    js: 'src/app/js/**/*.js',
+    imgs: 'src/app/imgs/**/*',
+    bootstrapCss: 'node_modules/bootstrap/dist/css/bootstrap.min.css',
+    bootstrapJs: 'node_modules/bootstrap/dist/js/bootstrap.bundle.min.js',
+    dist: 'dist',
+    distCss: 'dist/css',
+    distJs: 'dist/js',
+    distImgs: 'dist/imgs'
+};
 
 // 1. Create dist directory
 function createDist(cb) {
-    fs.mkdirSync('dist', { recursive: true });
+    fs.mkdirSync(paths.dist, { recursive: true });
     cb();
+}
+
+function bootstrapCSS() {
+    return src(paths.bootstrapCss)
+        .pipe(dest(paths.distCss));
+}
+
+function bootstrapJS() {
+    return src(paths.bootstrapJs)
+        .pipe(dest(paths.distJs));
 }
 
 // 2. HTML processing
 function html() {
-    return src('src/app/*.html')
+    return src(paths.html)
         .pipe(fileInclude({
             prefix: '@@',
             basepath: '@file'
         }))
-        .pipe(dest('dist'));
+        .pipe(dest(paths.dist));
 }
 
-// 3. SCSS compilation and CSS minification
+// 3. Compile SCSS, combine into styles.css, and minify
 function styles() {
-    return src('src/app/scss/**/*.scss')
+    return src(paths.scssEntry)
         .pipe(sass().on('error', sass.logError))
+        .pipe(concat('styles.css'))
         .pipe(cssnano())
-        .pipe(dest('dist/css'));
+        .pipe(dest(paths.distCss));
 }
 
-// 4. JavaScript concatenation and minification
+// 4. Combine and minify app JS files into app.min.js
 function scripts() {
-    return src('src/app/js/**/*.js')
-        .pipe(concat('app.min.js'))
+    return src(paths.js, { allowEmpty: true })
+        .pipe(concat('scripts.min.js'))
         .pipe(uglify())
-        .pipe(dest('dist/js'));
+        .pipe(dest(paths.distJs));
 }
 
-// 5. Image optimization
+// 5. Minify images
 async function images() {
-    const { default: imagemin } = await import('gulp-imagemin');
+    const { default: sharpOptimizeImages } = await import('gulp-sharp-optimize-images');
 
-    await pipeline(
-        src('src/app/imgs/**/*', { allowEmpty: true }),
-        imagemin(),
-        dest('dist/imgs')
-    );
+    return src(paths.imgs, { encoding: false })
+        .pipe(sharpOptimizeImages({
+            jpg_to_jpg: { quality: 80, mozjpeg: true },
+            png_to_png: { quality: 80 }
+        }))
+        .pipe(dest(paths.distImgs));
 }
-
 // 6. BrowserSync
 function serve(cb) {
     browserSync.init({
         server: {
-            baseDir: 'dist'
+            baseDir: paths.dist
         },
         port: 3000,
         open: true
@@ -74,31 +98,19 @@ function reload(cb) {
 
 // 7. Watcher
 function watcher() {
-    watch('src/app/*.html', series(html, reload));
-    watch('src/app/components/**/*.html', series(html, reload));
-    watch('src/app/scss/**/*.scss', series(styles, reload));
-    watch('src/app/js/**/*.js', series(scripts, reload));
-    watch('src/app/imgs/**/*', series(images, reload));
-}
-
-function bootstrapCSS() {
-    return src('node_modules/bootstrap/dist/css/bootstrap.min.css')
-        .pipe(dest('dist/css'));
-}
-
-function bootstrapJS() {
-    return src('node_modules/bootstrap/dist/js/*.min.js')
-        .pipe(dest('dist/js'));
+    watch([paths.html, paths.components], series(html, reload));
+    watch(paths.scss, series(styles, reload));
+    watch(paths.js, series(scripts, reload));
+    watch(paths.imgs, series(images, reload));
 }
 
 // Build all tasks
 const build = series(
     createDist,
-    parallel(html, styles, scripts, images, bootstrapCSS, bootstrapJS)
+    parallel(html, styles, scripts, images, bootstrapJS, bootstrapCSS)
 );
 
 // Export tasks
-exports.default = createDist;
 exports.html = html;
 exports.styles = styles;
 exports.scripts = scripts;
@@ -106,10 +118,8 @@ exports.images = images;
 exports.bootstrapCSS = bootstrapCSS;
 exports.bootstrapJS = bootstrapJS;
 exports.build = build;
-
 exports.default = series(
     build,
     serve,
     watcher
 );
-

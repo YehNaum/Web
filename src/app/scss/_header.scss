@@ -1,0 +1,25 @@
+// HEADER
+@use 'sass:math';
+@use 'variables' as v;
+@use 'mixins' as m;
+
+.resume-header {
+  padding: math.div(v.$section-gap, 3) 40px 0; // 15px top padding
+
+  h1 {
+    margin: 0;
+    font-size: v.$base-font-size * 3 + 6px; // 54px
+    font-weight: 400;
+    line-height: 1.05;
+  }
+
+  .surname {
+    font-weight: 800;
+  }
+
+  .profession {
+    margin-top: 15px;
+    @include m.uppercase-label(v.$base-font-size + 3px, 400, 3px); // 19px
+    color: v.$gray;
+  }
+}

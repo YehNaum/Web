@@ -1,0 +1,18 @@
+@use 'sass:math';
+
+$black: #111;
+$white: #fff;
+$gray: #777;
+$light-gray: #eaeaea;
+$muted-text: #444;
+$line-color: #e5e5e5;
+$contact-muted: #ccc;
+%muted-caption {
+    color: $muted-text;
+    font-size: 14px;
+}
+
+$base-font-size: 16px;
+$container-max-width: 1000px;
+$section-gap: 45px;
+

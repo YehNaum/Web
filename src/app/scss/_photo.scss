@@ -1,0 +1,48 @@
+// PHOTO
+@use 'sass:math';
+@use 'variables' as v;
+@use 'mixins' as m;
+
+.photo-container {
+  position: relative;
+  height: 270px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.profile-image {
+  position: relative;
+  z-index: 2;
+  @include m.square(270px);
+  object-fit: cover;
+}
+
+.photo-line-h {
+  position: absolute;
+  z-index: 1;
+  left: -150%;
+  right: -30px;
+  top: 65%;
+  height: 4px;
+  background: v.$line-color;
+}
+
+.photo-line-v {
+  position: absolute;
+  z-index: 1;
+  top: -10%;
+  bottom: 0;
+  left: 94%;
+  width: 4px;
+  background: v.$line-color;
+}
+
+.photo-square {
+  position: absolute;
+  z-index: 3;
+  @include m.square(math.div(80px, 2)); // 40px
+  background: v.$black;
+  right: 0;
+  top: 58%;
+}

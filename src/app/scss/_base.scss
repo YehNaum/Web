@@ -1,0 +1,25 @@
+@use 'sass:math';
+@use 'variables' as v;
+
+%muted-caption {
+  color: v.$gray;
+  font-size: math.div(v.$base-font-size * 7, 8); // 14px
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: v.$white;
+  color: v.$black;
+  font-family: Arial, sans-serif;
+  font-size: v.$base-font-size;
+}
+
+.resume {
+  max-width: v.$container-max-width;
+  margin: 0 auto;
+  background: v.$white;
+}
