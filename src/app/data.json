@@ -1,0 +1,44 @@
+{
+    "firstName": "Laura",
+    "lastName": "Parker",
+    "profession": "UI & UX Designer",
+
+    "experience": [
+        {
+            "position": "Junior Designer",
+            "company": "Company A",
+            "period": "2023 - 2024",
+            "description": "Created web interfaces."
+        },
+        {
+            "position": "UX Designer",
+            "company": "Company B",
+            "period": "2024 - Present",
+            "description": "Designed responsive websites."
+        }
+    ],
+
+    "education": [
+        {
+            "degree": "Major Major",
+            "institution": "University",
+            "period": "2014 - 2016"
+        }
+    ],
+
+    "skills": [
+        "Sketch",
+        "AfterEffects",
+        "InDesign",
+        "Illustrator",
+        "Photoshop"
+    ],
+
+    "languages": [
+        "Deutch",
+        "English",
+        "Spanish",
+        "French"
+    ]
+}
+

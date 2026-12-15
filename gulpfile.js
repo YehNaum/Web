@@ -15,6 +15,7 @@ const paths = {
     scssEntry: 'src/app/scss/style.scss',
     js: 'src/app/js/**/*.js',
     imgs: 'src/app/imgs/**/*',
+    data: 'src/app/data.json',
     bootstrapCss: 'node_modules/bootstrap/dist/css/bootstrap.min.css',
     bootstrapJs: 'node_modules/bootstrap/dist/js/bootstrap.bundle.min.js',
     dist: 'dist',
@@ -77,6 +78,12 @@ async function images() {
         }))
         .pipe(dest(paths.distImgs));
 }
+
+function copyData() {
+    return src(paths.data)
+        .pipe(dest(paths.dist));
+}
+
 // 6. BrowserSync
 function serve(cb) {
     browserSync.init({
@@ -107,7 +114,7 @@ function watcher() {
 // Build all tasks
 const build = series(
     createDist,
-    parallel(html, styles, scripts, images, bootstrapJS, bootstrapCSS)
+    parallel(html, styles, scripts, images, bootstrapJS, bootstrapCSS, copyData)
 );
 
 // Export tasks
@@ -115,6 +122,7 @@ exports.html = html;
 exports.styles = styles;
 exports.scripts = scripts;
 exports.images = images;
+exports.copyData = copyData;
 exports.bootstrapCSS = bootstrapCSS;
 exports.bootstrapJS = bootstrapJS;
 exports.build = build;

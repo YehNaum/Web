@@ -17,27 +17,27 @@
 
         <div class="row g-0 resume-body">
 
-            <!-- Ліва частина -->
             <div class="col-md-7">
-
                 @@include('components/contacts.html')
                 @@include('components/main-content.html')
-
             </div>
 
-            <!-- Права сіра частина -->
             <div class="col-md-5">
-
                 @@include('components/sidebar.html')
-
             </div>
 
         </div>
-
     </div>
 
+    <p id="errorMessage" class="data-error" role="alert" aria-live="polite"></p>
+
+    <details class="debug-console">
+        <summary>JavaScript console</summary>
+        <pre id="console-output" aria-live="polite"></pre>
+    </details>
+
     <script src="js/bootstrap.bundle.min.js"></script>
-    <script src="js/script.min.js"></script>
+    <script src="js/scripts.min.js"></script>
 
 </body>
 </html>

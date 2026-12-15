@@ -7,7 +7,7 @@
 
   h2 {
     margin-bottom: 20px;
-    @include m.uppercase-label(v.$base-font-size + 7px, 800, 2px); // 23px
+    @include m.uppercase-label(v.$base-font-size + 7px, 800, 2px);
   }
 
   p {
@@ -17,9 +17,41 @@
   }
 
   h3 {
-    font-size: v.$base-font-size - 1px; // 15px
+    font-size: v.$base-font-size - 1px;
     font-weight: 600;
   }
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+//-----------------
+.toggle-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  padding: 4px 8px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transition: transform 0.25s ease;
+
+  &.rotated {
+    transform: rotate(180deg);
+  }
+
+  &:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+}
+
+.section-content.hidden {
+  display: none;
 }
 
 .experience-item {
@@ -30,7 +62,8 @@
   margin-bottom: 30px;
 
   .date {
-    @extend %muted-caption;
+    color: v.$gray;
+    font-size: 14px;
     margin-bottom: 0;
   }
 
@@ -57,5 +90,12 @@
     border-right: none;
     padding-left: 25px;
   }
+}
+
+.data-error {
+  max-width: 1000px;
+  margin: 12px auto;
+  padding: 0 20px;
+  color: #b00020;
 }
 
