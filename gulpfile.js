@@ -109,6 +109,7 @@ function watcher() {
     watch(paths.scss, series(styles, reload));
     watch(paths.js, series(scripts, reload));
     watch(paths.imgs, series(images, reload));
+    watch(paths.data, series(copyData, reload));
 }
 
 // Build all tasks

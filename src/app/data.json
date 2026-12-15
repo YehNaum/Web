@@ -2,6 +2,7 @@
     "firstName": "Laura",
     "lastName": "Parker",
     "profession": "UI & UX Designer",
+    "profile": "Some plain text to fill profile field. It shoud have been telling about the person whhich appliesd to this job.",
 
     "experience": [
         {
@@ -13,7 +14,7 @@
         {
             "position": "UX Designer",
             "company": "Company B",
-            "period": "2024 - Present",
+            "period": "2024 - 2026",
             "description": "Designed responsive websites."
         }
     ],

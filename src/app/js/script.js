@@ -2,6 +2,20 @@ var originalLog = console.log.bind(console);
 var originalWarn = console.warn.bind(console);
 var originalError = console.error.bind(console);
 
+function printToConsole(type, args) {
+    var output = document.getElementById('console-output');
+
+    if (!output) {
+        return;
+    }
+
+    var line = document.createElement('div');
+    line.className = 'console-' + type;
+
+    line.textContent = '[' + type + '] ' + args.map(String).join(' ');
+    output.appendChild(line);
+}
+
 console.log = function () {
     var args = Array.prototype.slice.call(arguments);
     originalLog.apply(console, args);
