@@ -154,29 +154,28 @@ function renderPage(data) {
     console.log('Resume data rendered successfully');
 }
 
-function loadData() {
+async function loadData() {
     var errorMessage = document.getElementById('errorMessage');
 
-    fetch('data.json')
-        .then(function (response) {
-            if (!response.ok) {
-                throw new Error('HTTP error: ' + response.status);
-            }
+    try {
+        var response = await fetch('data.json');
 
-            return response.json();
-        })
-        .then(function (data) {
-            renderPage(data);
-            errorMessage.textContent = '';
-        })
-        .catch(function (error) {
-            errorMessage.textContent =
-                'Не вдалося завантажити дані резюме. Перевірте локальний сервер і data.json.';
+        if (!response.ok) {
+            throw new Error('HTTP error: ' + response.status);
+        }
 
-            console.error('Помилка завантаження data.json:', error);
-        });
+        var data = await response.json();
+
+        renderPage(data);
+        errorMessage.textContent = '';
+
+    } catch (error) {
+        errorMessage.textContent =
+            'Не вдалося завантажити дані резюме. Перевірте локальний сервер і data.json.';
+
+        console.error('Помилка завантаження data.json:', error);
+    }
 }
-
 
 document.addEventListener('DOMContentLoaded', function () {
     initializeSectionToggles();
