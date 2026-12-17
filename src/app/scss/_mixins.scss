@@ -1,11 +1,11 @@
 @mixin uppercase-label($size, $weight: 700, $spacing: 2px) {
-  font-size: $size;
-  font-weight: $weight;
-  letter-spacing: $spacing;
-  text-transform: uppercase;
+    font-size: $size;
+    font-weight: $weight;
+    letter-spacing: $spacing;
+    text-transform: uppercase;
 }
 
 @mixin square($size) {
-  width: $size;
-  height: $size;
+    width: $size;
+    height: $size;
 }

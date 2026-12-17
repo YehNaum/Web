@@ -1,101 +1,163 @@
-// SECTIONS
 @use 'variables' as v;
 @use 'mixins' as m;
 
 .resume-section {
-  margin-bottom: v.$section-gap;
+    margin-bottom: v.$section-gap;
 
-  h2 {
-    margin-bottom: 20px;
-    @include m.uppercase-label(v.$base-font-size + 7px, 800, 2px);
-  }
+    .section-header {
+        display: flex;
+        align-items: center;
+        margin-bottom: 20px;
+    }
 
-  p {
-    margin-bottom: 8px;
-    line-height: 1.5;
-    color: v.$muted-text;
-  }
-
-  h3 {
-    font-size: v.$base-font-size - 1px;
-    font-weight: 600;
-  }
+    h2 {
+        @include m.uppercase-label(20px, 800, 0.5px);
+        margin: 0 0 0 15px;
+    }
 }
 
-.section-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-//-----------------
-.toggle-arrow {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border: 0;
-  padding: 4px 8px;
-  background: transparent;
-  color: inherit;
-  cursor: pointer;
-  transition: transform 0.25s ease;
-
-  &.rotated {
-    transform: rotate(180deg);
-  }
-
-  &:focus-visible {
-    outline: 2px solid currentColor;
-    outline-offset: 3px;
-  }
+.left-column {
+    .section-header h2 {
+        color: v.$white;
+    }
 }
 
-.section-content.hidden {
-  display: none;
+.right-column {
+    .section-header h2 {
+        color: v.$black;
+    }
 }
 
-.experience-item {
-  margin-bottom: 25px;
+.icon-circle {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+
+    border-radius: 50%;
+    background: v.$accent-cyan;
+    color: v.$black;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 16px;
 }
 
-.education-item {
-  margin-bottom: 30px;
+.about-text {
+    font-size: 13px;
+    line-height: 1.8;
+    color: #cfd6d9;
+    margin-bottom: 15px;
+}
 
-  .date {
-    color: v.$gray;
-    font-size: 14px;
-    margin-bottom: 0;
-  }
-
-  h3 {
-    margin-bottom: 0;
-  }
+.language-heading {
+    margin-top: 35px;
 }
 
 .resume-list {
-  list-style-type: square;
-  padding-left: 25px;
+    list-style: none;
+    padding: 0;
+    margin: 15px 0 0;
 
-  li {
-    padding: 8px 0;
-    font-weight: 600;
-  }
+    li {
+        font-size: 12px;
+        margin-bottom: 12px;
+        color: #e0e6e8;
+    }
 }
 
-.reference-item {
-  border-right: 1px solid v.$gray;
-  padding-right: 15px;
-
-  &:last-child {
-    border-right: none;
-    padding-left: 25px;
-  }
+.left-column .resume-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 20px;
 }
 
-.data-error {
-  max-width: 1000px;
-  margin: 12px auto;
-  padding: 0 20px;
-  color: #b00020;
+.education-item {
+    margin-bottom: 25px;
+
+    h3 {
+        font-size: 14px;
+        font-weight: 700;
+        color: v.$white;
+        text-transform: uppercase;
+        margin-bottom: 4px;
+    }
+
+    .degree {
+        font-size: 12px;
+        color: #d0d7da;
+        margin-bottom: 4px;
+        text-transform: uppercase;
+    }
+
+    .date {
+        font-size: 12px;
+        font-weight: 600;
+        color: v.$accent-cyan;
+    }
 }
 
+.ref-name {
+    font-size: 14px;
+    font-weight: 800;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.ref-details {
+    font-size: 12px;
+    line-height: 1.5;
+    color: v.$muted-text;
+}
+
+#skillsList {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 20px;
+
+    li {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 5px;
+
+        &::after {
+            content: "★★★★☆";
+            color: v.$accent-cyan;
+            font-size: 9px;
+            letter-spacing: 1px;
+            white-space: nowrap;
+        }
+    }
+}
+
+#languagesList {
+    display: block;
+}
+
+.toggle-arrow {
+    background: none;
+    border: none;
+    color: inherit;
+    cursor: pointer;
+    margin-left: auto;
+    transition: transform 0.3s ease;
+
+    &.rotated {
+        transform: rotate(180deg);
+    }
+}
+
+.section-content {
+    display: block;
+
+    &.hidden {
+        display: none;
+    }
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+}

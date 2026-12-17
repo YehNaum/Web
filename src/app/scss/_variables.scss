@@ -1,18 +1,15 @@
-@use 'sass:math';
+$black: #2c353a;
+$white: #ffffff;
 
-$black: #111;
-$white: #fff;
-$gray: #777;
-$light-gray: #eaeaea;
-$muted-text: #444;
-$line-color: #e5e5e5;
-$contact-muted: #ccc;
-%muted-caption {
-    color: $muted-text;
-    font-size: 14px;
-}
+$gray: #777777;
+$light-gray: #e9ecef;
+$muted-text: #555555;
+
+$accent-cyan: #00c4d6;
+$line-color: #00c4d6;
+$contact-muted: #d0d7da;
 
 $base-font-size: 16px;
-$container-max-width: 1000px;
+$container-max-width: 900px;
 $section-gap: 45px;
 

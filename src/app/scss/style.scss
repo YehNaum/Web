@@ -1,8 +1,10 @@
 @use 'variables';
 @use 'mixins';
+
 @use 'base';
+@use 'layout';
 @use 'header';
-@use 'columns';
-@use 'photo';
 @use 'sections';
-@use 'contacts';
+@use 'timeline';
+@use 'responsive';
+

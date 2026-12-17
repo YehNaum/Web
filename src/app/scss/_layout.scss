@@ -1,0 +1,24 @@
+@use 'variables' as v;
+
+.resume-body {
+    min-height: 1200px;
+    align-items: stretch;
+}
+
+.left-column {
+    width: 48%;
+    background: v.$black;
+    color: v.$white;
+    padding-bottom: 50px;
+}
+
+.right-column {
+    width: 52%;
+    background: v.$white;
+    padding: 60px 45px 50px;
+}
+
+.left-content {
+    padding: 0 40px 0 50px;
+}
+

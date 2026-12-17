@@ -1,45 +1,59 @@
+
+
 {
-    "firstName": "Laura",
-    "lastName": "Parker",
-    "profession": "UI & UX Designer",
-    "profile": "Some plain text to fill profile field. It shoud have been telling about the person whhich appliesd to this job.",
-
-    "experience": [
-        {
-            "position": "Junior Designer",
-            "company": "Company A",
-            "period": "2023 - 2024",
-            "description": "Created web interfaces."
-        },
-        {
-            "position": "UX Designer",
-            "company": "Company B",
-            "period": "2024 - 2026",
-            "description": "Designed responsive websites."
-        }
-    ],
-
-    "education": [
-        {
-            "degree": "Major Major",
-            "institution": "University",
-            "period": "2014 - 2016"
-        }
-    ],
-
-    "skills": [
-        "Sketch",
-        "AfterEffects",
-        "InDesign",
-        "Illustrator",
-        "Photoshop"
-    ],
-
-    "languages": [
-        "Deutch",
-        "English",
-        "Spanish",
-        "French"
-    ]
+  "firstName": "Noel",
+  "lastName": "Taylor",
+  "profession": "UI & UX Designer",
+  "profile": "Creative and detail-oriented UI & UX Designer with experience in developing intuitive, accessible, and visually appealing digital products. Focused on user-centered design, usability, and creating consistent interfaces.",
+  "experience": [
+    {
+      "position": "Senior UI & UX Designer",
+      "company": "Creative Studio",
+      "period": "2022 – Present",
+      "location": "New York",
+      "description": "Lead interface design projects, create wireframes and prototypes, and collaborate with developers to deliver user-friendly digital experiences."
+    },
+    {
+      "position": "UI Designer",
+      "company": "Digital Solutions",
+      "period": "2019 – 2022",
+      "location": "New York",
+      "description": "Designed responsive web interfaces, maintained design systems, and improved user experiences through research and usability testing."
+    },
+    {
+      "position": "Junior Web Designer",
+      "company": "Web Design Agency",
+      "period": "2017 – 2019",
+      "location": "New York",
+      "description": "Created website layouts, prepared visual assets, and worked with the development team to implement designs."
+    }
+  ],
+  "education": [
+    {
+      "degree": "Master of Arts in Graphic Design",
+      "institution": "New York University",
+      "period": "2015 – 2017"
+    },
+    {
+      "degree": "Bachelor of Arts in Design",
+      "institution": "School of Visual Arts",
+      "period": "2011 – 2015"
+    }
+  ],
+  "skills": [
+    "UI Design",
+    "UX Research",
+    "Wireframing",
+    "Prototyping",
+    "Figma",
+    "Adobe Photoshop",
+    "Adobe Illustrator",
+    "Responsive Design"
+  ],
+  "languages": [
+    "English — Native",
+    "Spanish — Intermediate",
+    "French — Basic"
+  ]
 }
 

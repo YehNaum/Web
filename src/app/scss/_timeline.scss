@@ -1,0 +1,122 @@
+@use 'variables' as v;
+
+.timeline {
+    position: relative;
+    margin-left: 17px;
+    padding: 10px 0 10px 30px;
+    margin-top: -20px;
+    border-left: 2px solid v.$accent-cyan;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 25px;
+
+    &:last-child {
+        margin-bottom: 0;
+    }
+
+    &::before {
+        content: '';
+        position: absolute;
+        left: -36px;
+        top: 4px;
+
+        width: 10px;
+        height: 10px;
+
+        border-radius: 50%;
+        background: v.$accent-cyan;
+    }
+}
+
+.education-item,
+.experience-item {
+    position: relative;
+}
+
+.experience-item {
+    margin-bottom: 25px;
+
+    .job-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 10px;
+        margin-bottom: 3px;
+    }
+
+    .job-title {
+        font-family: 'Montserrat', sans-serif;
+        font-size: 14px;
+        font-weight: 800;
+        color: v.$black;
+        text-transform: uppercase;
+    }
+
+    .job-date {
+        font-family: 'Montserrat', sans-serif;
+        font-size: 12px;
+        font-weight: 700;
+        color: v.$accent-cyan;
+        white-space: nowrap;
+    }
+
+    .job-company {
+        font-size: 13px;
+        font-style: italic;
+        font-weight: 600;
+        margin-bottom: 10px;
+    }
+
+    .job-desc {
+        font-size: 12.5px;
+        line-height: 1.65;
+        color: v.$muted-text;
+    }
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+
+    &::before {
+        top: 50%;
+        transform: translateY(-50%);
+    }
+}
+
+.contact-icon-sm {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+
+    border-radius: 50%;
+    background: v.$accent-cyan;
+    color: v.$black;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 11px;
+    margin-right: 12px;
+}
+
+.contact-info {
+    font-size: 12.5px;
+    color: v.$black;
+    line-height: 1.5;
+}
+
+.education-item::before {
+    content: '';
+    position: absolute;
+    left: -36px;
+    top: 4px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: v.$accent-cyan;
+}

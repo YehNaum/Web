@@ -1,25 +1,32 @@
-@use 'sass:math';
 @use 'variables' as v;
 
-%muted-caption {
-  color: v.$gray;
-  font-size: math.div(v.$base-font-size * 7, 8); // 14px
-}
-
 * {
-  box-sizing: border-box;
+    box-sizing: border-box;
 }
 
 body {
-  margin: 0;
-  background: v.$white;
-  color: v.$black;
-  font-family: Arial, sans-serif;
-  font-size: v.$base-font-size;
+    margin: 0;
+    padding: 20px;
+    background: v.$light-gray;
+    color: v.$black;
+    font-family: 'Open Sans', sans-serif;
+    font-size: 14px;
 }
 
 .resume {
-  max-width: v.$container-max-width;
-  margin: 0 auto;
-  background: v.$white;
+    width: 100%;
+    max-width: v.$container-max-width;
+    min-height: 1200px;
+    margin: 0 auto;
+    background: v.$white;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
 }
+
+h1, h2, h3 {
+    font-family: 'Montserrat', sans-serif;
+}
+
+p {
+    margin-top: 0;
+}
+

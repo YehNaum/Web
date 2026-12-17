@@ -1,0 +1,91 @@
+@use 'variables' as v;
+
+@media (max-width: 768px) {
+
+    body {
+        padding: 0;
+    }
+
+    .resume {
+        box-shadow: none;
+    }
+
+    .resume-body {
+        flex-direction: column;
+    }
+
+    .left-column,
+    .right-column {
+        width: 100%;
+    }
+
+    .left-column {
+        padding-bottom: 35px;
+    }
+
+    .right-column {
+        padding: 40px 30px;
+    }
+
+    .resume-header {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .left-content {
+        padding: 0 30px;
+    }
+
+    .photo-wrapper {
+        min-width: 0;
+    }
+
+    .profile-image {
+        height: 240px;
+    }
+
+    .vertical-name-container h1 {
+        font-size: 26px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .resume-header {
+        padding-top: 30px;
+        margin-bottom: 35px;
+    }
+
+    .vertical-name-container {
+        margin-right: 15px;
+    }
+
+    .vertical-name-container h1 {
+        font-size: 22px;
+    }
+
+    .vertical-name-container p {
+        font-size: 10px;
+    }
+
+    .profile-image {
+        height: 200px;
+    }
+
+    .left-content {
+        padding: 0 22px;
+    }
+
+    .right-column {
+        padding: 35px 22px;
+    }
+
+    .left-column .resume-list {
+        grid-template-columns: 1fr;
+    }
+
+    .experience-item .job-header {
+        flex-wrap: wrap;
+    }
+}
+
